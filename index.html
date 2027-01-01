@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Text Timer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+<body>
+
+    <div id="rulesModal" class="rules-overlay">
+
+        <div class="rules-dialog">
+
+            <button id="closeRules" class="close-rules">✕</button>
+
+            <div class="rules-heading">
+                <div class="rules-logo">🎨</div>
+                <h1>TRUE <span>OR</span> HUE</h1>
+                <p>THINK FAST. TAP SMART.</p>
+            </div>
+
+            <div class="rules-content">
+
+                <h2>HOW TO PLAY</h2>
+
+                <div class="rule">
+                    <div class="rule-number">1</div>
+                    <div class="rule-text">
+                        <strong>Find the TRUE cells!</strong>
+                        <p>Tap cells where the colour word matches the text colour.</p>
+
+                        <div class="example-cells">
+
+                            <div class="example-cell">
+                                <div class="example-word red-word">RED</div>
+                                <span class="example-result true-result">✓ TRUE</span>
+                            </div>
+
+                            <div class="example-cell">
+                                <div class="example-word blue-word">RED</div>
+                                <span class="example-result false-result">✕ FALSE</span>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rule">
+                    <div class="rule-number">2</div>
+                    <div class="rule-text">
+                        <strong>Don't tap FALSE cells!</strong>
+                        <p>One wrong tap and it's GAME OVER!</p>
+                    </div>
+                </div>
+
+                <div class="rule">
+                    <div class="rule-number">3</div>
+                    <div class="rule-text">
+                        <strong>Watch the 5-second timers!</strong>
+                        <p>🔴 TRUE timer reaches zero = GAME OVER.</p>
+                        <p>🟢 FALSE timer reaches zero = Cell disappears.</p>
+                    </div>
+                </div>
+
+                <div class="rule">
+                    <div class="rule-number">4</div>
+                    <div class="rule-text">
+                        <strong>Stay alert!</strong>
+                        <p>New cells and new timers appear every 4 seconds.</p>
+                    </div>
+                </div>
+
+                <div class="rule">
+                    <div class="rule-number">5</div>
+                    <div class="rule-text">
+                        <strong>Beat the clock!</strong>
+                        <p>Survive the 25-second countdown to clear the level.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="rules-footer">
+                <p>⚡ THINK FAST. TAP SMART. DON'T MAKE A MISTAKE! ⚡</p>
+                <button id="playGameButton">▶ PLAY NOW</button>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <body>
+
+        <main class="game">
+            <header class="topbar">
+                <div class="stat">
+                    <span class="stat-label"> MATCH STREAK</span>
+                    <strong id="score">0</strong>
+                </div>
+                <div class="title-wrap">
+                    <div class="game-header">
+                        <h1>COLOR RUSH</h1>
+                        <div id="gameTimer">25</div>
+                    </div>
+                    <!-- <p>Tap only when the word matches its text colour</p> -->
+                    <!-- <h1>COLOR TEXT TIMER</h1>
+                    <p>Tap only when the word matches its text colour</p> -->
+                </div>
+                <div class="stat best-stat">
+                    <span class="stat-label">BEST MATCH STREAK</span>
+                    <strong id="best-score">0</strong>
+                </div>
+            </header>
+
+            <section class="status-row">
+                <span id="cells-count">CELLS: 5 / 5</span>
+                <span id="game-status">READY?</span>
+            </section>
+
+            <!-- <section id="grid" class="grid" aria-label="Game grid"></section> -->
+
+            <div class="board-wrapper">
+                <section id="grid" class="grid" aria-label="Game grid"></section>
+
+                <section id="game-over" class="game-over hidden">
+                    <h2>GAME OVER</h2>
+                    <!-- <p id="final-score">TAPS STREAK: 0</p> -->
+                    <p id="final-score">MATCH STREAK: 0</p>
+
+                    <section id="game-over" class="game-over hidden">
+                        <h2>GAME OVER</h2>
+                        <!-- <p id="final-score">TAPS STREAK: 0</p> -->
+                        <p id="final-score">MATCH STREAK: 0</p>
+
+                        <div id="mistake-details" class="mistake-details hidden">
+                            <h3>THE WRONG CELL YOU TAPPED</h3>
+                            <div id="mistake-cell"></div>
+                        </div>
+                        <button id="restart-button" type="button">PLAY AGAIN</button>
+                    </section>
+                </section>
+            </div>
+
+            <section class="bottom-row">
+                <p id="message">Tap matching word and text-colour pairs. Avoid the wrong ones!</p>
+                <button id="start-button" type="button">START GAME</button>
+            </section>
+
+            <!-- <section id="game-over" class="game-over hidden">
+      <h2>GAME OVER</h2>
+      <p id="final-score">Your score: 0</p>
+      <button id="restart-button" type="button">PLAY AGAIN</button>
+    </section> -->
+        </main>
+
+        <script src="script.js"></script>
+    </body>
+
+</html>
+
+</html>
