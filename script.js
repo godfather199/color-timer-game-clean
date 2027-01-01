@@ -114,9 +114,6 @@ function updateGameCountdown() {
   const remaining = Math.max(0, Math.ceil((GAME_DURATION - elapsed) / 1000));
 
   gameTimerElement.textContent = remaining;
-
-  renderGrid();
-  startGameLoop();
 }
 
 function generateCell() {
@@ -176,10 +173,10 @@ function startGameLoop() {
 }
 
 function stopGameLoop() {
-  // if (timerInterval !== null) {
-  //   clearInterval(timerInterval);
-  //   timerInterval = null;
-  // }
+  if (timerInterval !== null) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+  }
 
   if (emptyColorInterval !== null) {
     clearInterval(emptyColorInterval);
@@ -330,8 +327,6 @@ function winGame() {
   gameStatusElement.textContent = "LEVEL CLEARED!";
   messageElement.textContent =
     "Congratulations! You survived the full 25 seconds!";
-  gameStatusElement.textContent = "YOU WIN!";
-  messageElement.textContent = "You survived for 40 seconds!";
   finalScoreElement.textContent = `CORRECT cells tapped: ${score}`;
 
   mistakeDetailsElement.classList.add("hidden");
@@ -463,11 +458,7 @@ function renderGrid() {
         remainingSeconds === "" ? "" : `${remainingSeconds}s`;
 
       cellElement.append(wordElement, timerElement);
-    //   cellElement.addEventListener("click", () => handleCellClick(index));
-    cellElement.addEventListener("click", () => {
-        console.log("Clicked cell:", index);
-        handleCellClick(index);
-      });
+      cellElement.addEventListener("click", () => handleCellClick(index));
     }
 
     gridElement.appendChild(cellElement);
